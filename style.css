@@ -88,7 +88,6 @@ form button.ghost { background: transparent; color: var(--dim); border: 2px soli
 .cell .nm { display: block; margin-top: 8px; font-weight: 600; }
 .cell { cursor: pointer; }
 .cell .no { display: block; color: var(--dim); font-size: 12px; }
-.cell .more { display: inline-block; margin-top: 6px; font-size: 13px; color: var(--tier); border: 1px solid var(--tier); padding: 0 8px; }
 
 dialog {
   width: min(640px, 92vw); max-height: 88vh; padding: 0; color: var(--text);

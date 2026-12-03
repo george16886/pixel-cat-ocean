@@ -34,7 +34,7 @@
       gearHead: "目前的裝備",
       unknown: "？？？",
       sci: "學名", where: "棲息", size: "大小", dish: "吃法", miji: "咪幾說",
-      gotIt: "已收集", notYet: "還沒遇到", more: "看介紹 ›", tapHint: "點卡片看介紹。",
+      gotIt: "已收集", notYet: "還沒遇到", tapHint: "點卡片看介紹。",
       footer: "像素小貓咪：海洋圖鑑（Pixel Cat Ocean Collection）是 Garmin Connect IQ 錶面。介紹文字為一般科普，數字取常見的約略值。",
       guideHead: "怎麼玩"
     },
@@ -65,7 +65,7 @@
       gearHead: "Current gear",
       unknown: "???",
       sci: "Scientific name", where: "Lives in", size: "Size", dish: "On the table", miji: "Miji says",
-      gotIt: "Collected", notYet: "Not met yet", more: "Read more ›", tapHint: "Tap a card to read about it.",
+      gotIt: "Collected", notYet: "Not met yet", tapHint: "Tap a card to read about it.",
       footer: "Pixel Cat Ocean Collection is a Garmin Connect IQ watch face. The notes are general science; numbers are typical, rounded values.",
       guideHead: "How it works"
     }
@@ -274,12 +274,6 @@
       no.className = "no";
       no.textContent = "No." + String(c.no).padStart(2, "0");
       b.appendChild(no);
-      if (show) {
-        var more = document.createElement("span");
-        more.className = "more";
-        more.textContent = t("more");
-        b.appendChild(more);
-      }
       b.onclick = function () { openDetail(c, show); };
       grid.appendChild(b);
     });
