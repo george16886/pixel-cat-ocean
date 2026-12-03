@@ -362,6 +362,8 @@
     st = d;
     spoil = false;
     $("spoiler").checked = false;
+    var flat = code.toUpperCase().replace(/[^0-9A-Z]/g, "");
+    $("codeIn").value = flat.replace(/(.{5})(?=.)/g, "$1-");
     localStorage.setItem("code", code);
     history.replaceState(null, "", "#c=" + code.toUpperCase().replace(/[^0-9A-Z]/g, ""));
     msg.textContent = quiet ? "" : t("codeOk");
