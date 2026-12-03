@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>像素小貓咪：海洋圖鑑 · Pixel Cat Ocean Collection</title>
+<meta name="description" content="Garmin 錶面「像素小貓咪：海洋圖鑑」的網頁圖鑑：輸入手錶上的存檔碼，看你釣到的海洋生物、好吃的魚和海底的發現。">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bubbles" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="lang">
+    <button data-lang="zh" class="on">中文</button><button data-lang="en">EN</button>
+  </div>
+  <canvas id="miji" width="64" height="66" aria-hidden="true"></canvas>
+  <h1 data-t="title"></h1>
+  <p class="sub" data-t="subtitle"></p>
+</header>
+
+<main>
+  <section class="card code">
+    <h2 data-t="codeHead"></h2>
+    <p data-t="codeHow"></p>
+    <form id="codeForm" autocomplete="off">
+      <input id="codeIn" spellcheck="false" maxlength="60" placeholder="XXXXX-XXXXX-XXXXX-XXXXX-XXXXX-XXXXX-XXXXX">
+      <button type="submit" data-t="codeGo"></button>
+      <button type="button" id="codeClear" class="ghost" data-t="codeClear" hidden></button>
+    </form>
+    <p id="codeMsg" class="msg" role="status"></p>
+    <div id="player" hidden></div>
+  </section>
+
+  <section class="dex">
+    <nav id="tabs" role="tablist"></nav>
+    <p id="pageNote" class="note"></p>
+    <label id="spoilerWrap" class="spoiler" hidden><input type="checkbox" id="spoiler"> <span data-t="spoiler"></span></label>
+    <div id="grid" class="grid"></div>
+  </section>
+
+  <section class="card guide">
+    <h2 data-t="guideHead"></h2>
+    <div id="guide"></div>
+  </section>
+</main>
+
+<footer>
+  <p data-t="footer"></p>
+</footer>
+
+<dialog id="detail">
+  <button class="close" aria-label="close">×</button>
+  <div id="detailBody"></div>
+</dialog>
+
+<script src="sprites.js"></script>
+<script src="savecode.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
