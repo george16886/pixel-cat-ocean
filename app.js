@@ -77,15 +77,17 @@
 
   // 解鎖（和 game/source/Rules.mc 一樣的門檻）
   var GEAR = [
-    { by: "lv", need: [0, 3, 5, 10, 20], zh: ["沒有", "紅蝴蝶結", "草帽", "水手帽", "雨衣帽"], en: ["None", "Red bow", "Straw hat", "Sailor cap", "Rain hat"], head: { zh: "頭飾", en: "Hat" } },
-    { by: "days", need: [0, 7, 30, 100], zh: ["竹竿", "玻璃纖維竿", "碳纖維竿", "黃金釣竿"], en: ["Bamboo rod", "Glass rod", "Carbon rod", "Gold rod"], head: { zh: "釣竿", en: "Rod" } },
+    { by: "lv", need: [0, 2, 3, 5, 7, 10, 12, 15, 18, 20, 23, 26, 29, 32, 35, 38, 41, 44, 47, 50, 53, 56, 59, 62, 65, 68, 71, 74, 77, 80, 83, 86, 89, 92, 95, 100],
+      zh: ["沒有", "樹葉", "紅蝴蝶結", "花圈", "草帽", "水手帽", "斗笠", "漁夫帽", "雨衣帽", "沙灘帽", "毛線帽", "鴨舌帽", "頭盔", "雪帽", "貝雷帽", "生日帽", "鹿角帽", "聖誕帽", "安全帽", "廚師帽", "警察帽", "偵探帽", "飛行帽", "軍帽", "博士帽", "清朝官帽", "古代官帽", "牛仔帽", "女巫帽", "原住民帽", "酋長帽", "紳士帽", "熊皮帽", "財神帽", "高帽", "皇冠"],
+      en: ["None", "Leaf", "Red bow", "Flower crown", "Straw hat", "Sailor cap", "Bamboo hat", "Bucket hat", "Rain hat", "Sun hat", "Beanie", "Baseball cap", "Bike helmet", "Snow hat", "Beret", "Party hat", "Antlers", "Santa hat", "Hard hat", "Chef's hat", "Police cap", "Detective hat", "Aviator hat", "Army cap", "Graduation cap", "Qing official hat", "Official's hat", "Cowboy hat", "Witch hat", "Feather headband", "Chief headdress", "Fedora", "Bearskin hat", "Fortune god hat", "Top hat", "Crown"], head: { zh: "頭飾", en: "Hat" } },
+    { by: "days", need: [0, 7, 30, 60, 100], zh: ["竹竿", "玻璃纖維竿", "碳纖維竿", "銀釣竿", "金釣竿"], en: ["Bamboo rod", "Glass rod", "Carbon rod", "Silver rod", "Gold rod"], head: { zh: "釣竿", en: "Rod" } },
     { by: "best", need: [0, 2, 3, 5, 7, 14, 21, 30, 45, 60, 100],
       zh: ["木筏", "木船", "SUP 立槳", "橡皮艇", "獨木舟", "漁船", "快艇", "海盜船", "海盜大帆船", "潛水船", "郵輪"],
       en: ["Raft", "Wooden boat", "SUP", "Dinghy", "Kayak", "Fishing boat", "Speedboat", "Pirate ship", "Pirate galleon", "Dive boat", "Cruise ship"], head: { zh: "船", en: "Boat" } },
     { by: "lv", need: [0, 15, 20, 30, 40, 60, 80], zh: ["還沒有", "衝浪場景", "藍色衝浪板", "粉紅衝浪板", "白色衝浪板", "綠色衝浪板", "黃金衝浪板"],
       en: ["Not yet", "Surf scene", "Blue board", "Pink board", "White board", "Green board", "Gold board"], head: { zh: "衝浪", en: "Surf" } },
-    { by: "dex", need: [0, 5, 10, 15, 20, 30, 36, 40, 43], zh: ["還沒有", "潛水場景＋面鏡", "呼吸管", "短蛙鞋", "防寒衣", "氣瓶", "潛水電腦錶", "高氧氣瓶", "黃金氣瓶"],
-      en: ["Not yet", "Dive scene + mask", "Snorkel", "Fins", "Wetsuit", "Scuba tank", "Dive computer", "Nitrox tank", "Gold tank"], head: { zh: "潛水", en: "Dive" } }
+    { by: "dex", need: [0, 5, 10, 15, 20, 30, 36, 40, 42, 43], zh: ["還沒有", "潛水場景＋面鏡", "呼吸管", "短蛙鞋", "防寒衣", "氣瓶", "潛水電腦錶", "高氧氣瓶", "銀氣瓶", "金氣瓶"],
+      en: ["Not yet", "Dive scene + mask", "Snorkel", "Fins", "Wetsuit", "Scuba tank", "Dive computer", "Nitrox tank", "Silver tank", "Gold tank"], head: { zh: "潛水", en: "Dive" } }
   ];
 
   var GUIDE = {
@@ -97,7 +99,7 @@
       '<div class="wrap"><table><tr><th>連續達標</th><td>3 天</td><td>7 天</td><td>14 天</td><td>30 天</td></tr><tr><th>經驗值倍率</th><td>×1.15</td><td>×1.3</td><td>×1.4</td><td>×1.5</td></tr></table></div>' +
       '<p><b>休息券</b>：每連續達標 7 天存一張，最多兩張。哪天沒達標會自動用掉一張，連續天數不中斷（但也不會增加）。生病、出差不用怕整個歸零。</p>' +
       '<h3>釣魚的機率</h3>' +
-      '<p>普通 60%、少見 28%、稀有 10%、傳說 2%。連續天數越長，稀有和傳說越容易出現，連續 30 天時變成兩倍。釣到重複的會在同一個稀有度再抽一次；換了更好的釣竿還會再多抽一次。連續 45 個達標日沒出傳說，下一個達標日一定出現（黃金釣竿是 40 天），而且優先給還沒有的。</p>' +
+      '<p>普通 60%、少見 28%、稀有 10%、傳說 2%。連續天數越長，稀有和傳說越容易出現，連續 30 天時變成兩倍。釣到重複的會在同一個稀有度再抽一次；換了更好的釣竿還會再多抽一次。連續 45 個達標日沒出傳說，下一個達標日一定出現（金釣竿是 40 天），而且優先給還沒有的。</p>' +
       '<p>每天釣到什麼，由日期和存檔裡的隨機種子決定：重開錶面或補算前幾天，結果都一樣，沒辦法靠重來重抽。</p>' +
       '<h3>衝浪日、潛水日</h3>' +
       '<p>手錶的活動紀錄裡，同一天衝浪（SUP、風浪板、風箏衝浪也算）或潛水合計 30 分鐘，那天就是衝浪日或潛水日：<b>一定算達標</b>、經驗值 ×1.5，還會<b>多釣一隻</b>（衝浪是少見、潛水是稀有）。場景設成自動時，畫面也會換成衝浪或潛水。</p>' +
@@ -105,11 +107,11 @@
       '<p>每 3 個達標日多釣一條好吃的魚（12 種）；每 7 個達標日在海底發現一樣東西（24 種，不重複，順序每個人不同）。這兩頁不算在 43 種海洋生物裡。</p>' +
       '<h3>解鎖</h3>' +
       '<div class="wrap"><table>' +
-      '<tr><th>頭飾（等級）</th><td>Lv3 紅蝴蝶結、Lv5 草帽、Lv10 水手帽、Lv20 雨衣帽</td></tr>' +
-      '<tr><th>釣竿（總達標天數）</th><td>竹竿、7 天玻璃纖維、30 天碳纖維（重複時多抽一次）、100 天黃金（傳說保底 45 → 40）</td></tr>' +
+      '<tr><th>頭飾（等級）</th><td>Lv2 樹葉、Lv3 紅蝴蝶結、Lv5 花圈、Lv7 草帽、Lv10 水手帽、Lv12 斗笠、Lv15 漁夫帽、Lv18 雨衣帽、Lv20 沙灘帽、Lv23 毛線帽、Lv26 鴨舌帽、Lv29 頭盔、Lv32 雪帽、Lv35 貝雷帽、Lv38 生日帽、Lv41 鹿角帽、Lv44 聖誕帽、Lv47 安全帽、Lv50 廚師帽、Lv53 警察帽、Lv56 偵探帽、Lv59 飛行帽、Lv62 軍帽、Lv65 博士帽、Lv68 清朝官帽、Lv71 古代官帽、Lv74 牛仔帽、Lv77 女巫帽、Lv80 原住民帽、Lv83 酋長帽、Lv86 紳士帽、Lv89 熊皮帽、Lv92 財神帽、Lv95 高帽、Lv100 皇冠</td></tr>' +
+      '<tr><th>釣竿（總達標天數）</th><td>竹竿、7 天玻璃纖維、30 天碳纖維（重複時多抽一次）、60 天銀釣竿、100 天金釣竿（傳說保底 45 → 40）</td></tr>' +
       '<tr><th>船（最長連續）</th><td>木筏、2 天木船、3 天 SUP、5 天橡皮艇、7 天獨木舟、14 天漁船、21 天快艇、30 天海盜船、45 天海盜大帆船、60 天潛水船、100 天郵輪</td></tr>' +
       '<tr><th>衝浪（等級）</th><td>Lv15 衝浪場景，Lv20、30、40、60、80 各一塊新衝浪板</td></tr>' +
-      '<tr><th>潛水（圖鑑種類數）</th><td>5 種潛水場景和面鏡、10 呼吸管、15 短蛙鞋、20 防寒衣、30 氣瓶、36 潛水電腦錶、40 高氧氣瓶、43 黃金氣瓶</td></tr>' +
+      '<tr><th>潛水（圖鑑種類數）</th><td>5 種潛水場景和面鏡、10 呼吸管、15 短蛙鞋、20 防寒衣、30 氣瓶、36 潛水電腦錶、40 高氧氣瓶、42 銀氣瓶、43 金氣瓶</td></tr>' +
       '<tr><th>蛙鞋（圖鑑種類數）</th><td>25 種長蛙鞋、35 種單蹼，再釣到美人魚就換成美人魚尾</td></tr>' +
       '</table></div>' +
       '<p>設定裡可以選自動（用最新的）或指定喜歡的造型。</p>' +
@@ -133,11 +135,11 @@
       '<p>Every 3rd goal day brings a bonus tasty fish (12 kinds). Every 7th goal day Miji finds something on the seabed (24 finds, no repeats, in an order unique to each player). Neither counts toward the 43 sea creatures.</p>' +
       '<h3>Unlocks</h3>' +
       '<div class="wrap"><table>' +
-      '<tr><th>Hat (level)</th><td>Lv3 red bow, Lv5 straw hat, Lv10 sailor cap, Lv20 rain hat</td></tr>' +
-      '<tr><th>Rod (goal days)</th><td>Bamboo; 7 glass; 30 carbon (an extra roll on duplicates); 100 gold (legend guarantee 45 → 40)</td></tr>' +
+      '<tr><th>Hat (level)</th><td>Lv2 leaf, Lv3 red bow, Lv5 flower crown, Lv7 straw hat, Lv10 sailor cap, Lv12 bamboo hat, Lv15 bucket hat, Lv18 rain hat, Lv20 sun hat, Lv23 beanie, Lv26 baseball cap, Lv29 bike helmet, Lv32 snow hat, Lv35 beret, Lv38 party hat, Lv41 antlers, Lv44 santa hat, Lv47 hard hat, Lv50 chef’s hat, Lv53 police cap, Lv56 detective hat, Lv59 aviator hat, Lv62 army cap, Lv65 graduation cap, Lv68 qing official hat, Lv71 official’s hat, Lv74 cowboy hat, Lv77 witch hat, Lv80 feather headband, Lv83 chief headdress, Lv86 fedora, Lv89 bearskin hat, Lv92 fortune god hat, Lv95 top hat, Lv100 crown</td></tr>' +
+      '<tr><th>Rod (goal days)</th><td>Bamboo; 7 glass; 30 carbon (an extra roll on duplicates); 60 silver; 100 gold (legend guarantee 45 → 40)</td></tr>' +
       '<tr><th>Boat (best streak)</th><td>Raft; 2 wooden boat; 3 SUP; 5 dinghy; 7 kayak; 14 fishing boat; 21 speedboat; 30 pirate ship; 45 pirate galleon; 60 dive boat; 100 cruise ship</td></tr>' +
       '<tr><th>Surf (level)</th><td>Lv15 surf scene, then a new board at Lv20, 30, 40, 60 and 80</td></tr>' +
-      '<tr><th>Dive (species)</th><td>5 dive scene and mask; 10 snorkel; 15 fins; 20 wetsuit; 30 scuba tank; 36 dive computer; 40 nitrox tank; 43 gold tank</td></tr>' +
+      '<tr><th>Dive (species)</th><td>5 dive scene and mask; 10 snorkel; 15 fins; 20 wetsuit; 30 scuba tank; 36 dive computer; 40 nitrox tank; 42 silver tank; 43 gold tank</td></tr>' +
       '<tr><th>Fins (species)</th><td>25 long fins; 35 monofin; catch the mermaid for a mermaid tail</td></tr>' +
       '</table></div>' +
       '<p>In the settings you can pick automatic (the newest) or any look you like.</p>' +
