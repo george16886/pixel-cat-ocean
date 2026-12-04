@@ -37,7 +37,8 @@
       gotIt: "已收集", notYet: "還沒遇到", tapHint: "點卡片看介紹。",
       footer: "像素小貓咪：海洋圖鑑（Pixel Cat Ocean Collection）是 Garmin Connect IQ 錶面。介紹文字為一般科普，數字取常見的約略值。",
       guideHead: "怎麼玩",
-      storyHead: "咪幾與海"
+      storyHead: "咪幾與海",
+      store: "在 Garmin Connect IQ 商店下載錶面", storeUrl: "https://apps.garmin.com/zh-TW/apps/7665a144-d006-4748-bb80-b93f9edf7bf1"
     },
     en: {
       title: "Pixel Cat Ocean Collection",
@@ -69,7 +70,8 @@
       gotIt: "Collected", notYet: "Not met yet", tapHint: "Tap a card to read about it.",
       footer: "Pixel Cat Ocean Collection is a Garmin Connect IQ watch face. The notes are general science; numbers are typical, rounded values.",
       guideHead: "How it works",
-      storyHead: "Miji and the Sea"
+      storyHead: "Miji and the Sea",
+      store: "Get the watch face on the Garmin Connect IQ Store", storeUrl: "https://apps.garmin.com/en-US/apps/7665a144-d006-4748-bb80-b93f9edf7bf1"
     }
   };
 
@@ -230,6 +232,8 @@
     document.querySelectorAll("[data-t]").forEach(function (e) { e.textContent = t(e.getAttribute("data-t")); });
     document.querySelectorAll(".lang button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-lang") === lang); });
     $("guide").innerHTML = GUIDE[lang];
+    $("storeLink").textContent = t("store");
+    $("storeLink").href = t("storeUrl");
     $("story").innerHTML = window.STORY ? window.STORY[lang] : "";
     var film = $("film"), src = "miji-and-the-sea-" + lang + ".mp4#t=2";   // #t=2：還沒播放時顯示片名那一格
     if (film.getAttribute("src") !== src) film.setAttribute("src", src);

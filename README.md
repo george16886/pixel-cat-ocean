@@ -5,6 +5,8 @@ Paste the save code shown on the watch to see your own collection, or browse the
 
 Live: https://george16886.github.io/pixel-cat-ocean/
 
+Watch face on the Connect IQ Store: https://apps.garmin.com/en-US/apps/7665a144-d006-4748-bb80-b93f9edf7bf1
+
 - `index.html`, `style.css`, `app.js`: the page (no build step, no external requests).
 - `savecode.js`: reads the 35-character save code. The code is decoded in the browser only; nothing is uploaded.
 - `sprites.js`: the pixel art, generated from the watch face's art files.
