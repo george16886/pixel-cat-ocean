@@ -235,9 +235,20 @@
     $("storeLink").textContent = t("store");
     $("storeLink").href = t("storeUrl");
     $("story").innerHTML = window.STORY ? window.STORY[lang] : "";
-    var film = $("film"), src = "miji-and-the-sea-" + lang + ".mp4#t=2";   // #t=2：還沒播放時顯示片名那一格
-    if (film.getAttribute("src") !== src) film.setAttribute("src", src);
+    pickFilm(true);
   }
+
+  // 短片：直的螢幕（手機直拿）播 9:16，橫的播 16:9。換語言一定換；轉螢幕只在還沒開始看或看完時換，免得看到一半跳回開頭
+  var tall = window.matchMedia("(orientation: portrait)");
+  function pickFilm(force) {
+    var film = $("film");
+    var src = "miji-and-the-sea-" + lang + (tall.matches ? "-9x16" : "") + ".mp4#t=2";   // #t=2：還沒播放時顯示片名那一格
+    if (film.getAttribute("src") === src) return;
+    if (force !== true && film.getAttribute("src") && !film.ended && (!film.paused || film.currentTime > 2.1)) return;
+    film.setAttribute("src", src);
+  }
+  if (tall.addEventListener) tall.addEventListener("change", pickFilm);
+  $("film").addEventListener("ended", pickFilm);
 
   function renderTabs() {
     var nav = $("tabs");
