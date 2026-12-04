@@ -42,10 +42,10 @@
     },
     en: {
       title: "Pixel Cat Ocean Collection",
-      subtitle: "Miji the pixel cat lives on your Garmin watch face, cheers you on toward your daily goals and goes fishing. This is Miji's sea life dex.",
-      codeHead: "My dex",
-      codeHow: "On the watch, long-press the sea to open the status page, then keep turning right past the last dex page to see your 35-character save code. Paste it here to see your own collection; without it you see the full dex below. The code is read only in your browser and never uploaded.",
-      codeGo: "Show my dex",
+      subtitle: "Miji the pixel cat lives on your Garmin watch face, cheers you on toward your daily goals and goes fishing. This is Miji's ocean collection.",
+      codeHead: "My collection",
+      codeHow: "On the watch, long-press the sea to open the status page, then keep turning right past the last collection page to see your 35-character save code. Paste it here to see your own collection; without it you see the full collection below. The code is read only in your browser and never uploaded.",
+      codeGo: "Show my collection",
       codeClear: "Clear",
       codeBad: "That code doesn't read right. Please check for typos (0/O and 1/I are both fine).",
       codeOk: "Got it!",
@@ -142,7 +142,7 @@
       '</table></div>' +
       '<p>In the settings you can pick automatic (the newest) or any look you like.</p>' +
       '<h3>Save code</h3>' +
-      '<p>Before you change watches or reinstall the face, write down your save code. Afterwards, paste it into the face\'s "Save code" setting in Garmin Connect on your phone and your progress comes back (it replaces the progress on the watch). The code keeps your level, XP, streaks, rest tickets, dex and tasty fish; seabed finds follow from your goal days, so they come back too.</p>' +
+      '<p>Before you change watches or reinstall the face, write down your save code. Afterwards, paste it into the face\'s "Save code" setting in Garmin Connect on your phone and your progress comes back (it replaces the progress on the watch). The code keeps your level, XP, streaks, rest tickets, sea creatures and tasty fish; seabed finds follow from your goal days, so they come back too.</p>' +
       '<h3>Miji\'s moods</h3>' +
       '<p>A high heart rate or a fresh workout makes Miji sweat; high stress makes Miji grumpy 💢; finishing goals makes Miji happy; low Body Battery makes Miji sleepy; when you\'re relaxed a little note floats by. Long-press Miji\'s head to give a pet.</p>'
   };

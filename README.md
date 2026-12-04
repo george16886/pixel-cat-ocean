@@ -1,7 +1,7 @@
-# Pixel Cat Ocean Collection: web dex
+# Pixel Cat Ocean Collection: web collection
 
 The web companion of the Garmin Connect IQ watch face **Pixel Cat Ocean Collection** (像素小貓咪：海洋圖鑑).
-Paste the save code shown on the watch to see your own collection, or browse the whole dex and the game guide.
+Paste the save code shown on the watch to see your own collection, or browse the whole collection and the game guide.
 
 Live: https://george16886.github.io/pixel-cat-ocean/
 
