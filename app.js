@@ -36,7 +36,8 @@
       sci: "學名", where: "棲息", size: "大小", dish: "吃法", miji: "咪幾說",
       gotIt: "已收集", notYet: "還沒遇到", tapHint: "點卡片看介紹。",
       footer: "像素小貓咪：海洋圖鑑（Pixel Cat Ocean Collection）是 Garmin Connect IQ 錶面。介紹文字為一般科普，數字取常見的約略值。",
-      guideHead: "怎麼玩"
+      guideHead: "怎麼玩",
+      storyHead: "咪幾與海"
     },
     en: {
       title: "Pixel Cat Ocean Collection",
@@ -67,7 +68,8 @@
       sci: "Scientific name", where: "Lives in", size: "Size", dish: "On the table", miji: "Miji says",
       gotIt: "Collected", notYet: "Not met yet", tapHint: "Tap a card to read about it.",
       footer: "Pixel Cat Ocean Collection is a Garmin Connect IQ watch face. The notes are general science; numbers are typical, rounded values.",
-      guideHead: "How it works"
+      guideHead: "How it works",
+      storyHead: "Miji and the Sea"
     }
   };
 
@@ -228,6 +230,9 @@
     document.querySelectorAll("[data-t]").forEach(function (e) { e.textContent = t(e.getAttribute("data-t")); });
     document.querySelectorAll(".lang button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-lang") === lang); });
     $("guide").innerHTML = GUIDE[lang];
+    $("story").innerHTML = window.STORY ? window.STORY[lang] : "";
+    var film = $("film"), src = "miji-and-the-sea-" + lang + ".mp4#t=2";   // #t=2：還沒播放時顯示片名那一格
+    if (film.getAttribute("src") !== src) film.setAttribute("src", src);
   }
 
   function renderTabs() {
