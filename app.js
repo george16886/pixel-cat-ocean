@@ -90,6 +90,34 @@
       en: ["Not yet", "Dive scene + mask", "Snorkel", "Fins", "Wetsuit", "Scuba tank", "Dive computer", "Nitrox tank", "Silver tank", "Gold tank"], head: { zh: "潛水", en: "Dive" } }
   ];
 
+  // 玩法說明的「解鎖」：從 GEAR 產生，一類一張卡片，每個造型一個標籤（門檻在前）
+  var UNLOCK = {
+    cond: { zh: ["等級", "總達標天數", "最長連續達標", "等級", "圖鑑種類數"], en: ["level", "goal days", "best streak", "level", "species"] },
+    unit: { lv: ["Lv", ""], days: ["", { zh: " 天", en: " days" }], best: ["", { zh: " 天", en: " days" }], dex: ["", { zh: " 種", en: " species" }] },
+    note: { zh: [null, "碳纖維起，釣到重複的會多抽一次；金釣竿把傳說保底從 45 天縮短成 40 天", null, null, null],
+            en: [null, "From the carbon rod on, a duplicate gets one more roll; the gold rod cuts the legend guarantee from 45 to 40 goal days", null, null, null] },
+    fins: { zh: { head: "蛙鞋", cond: "圖鑑種類數", items: [["25 種", "長蛙鞋"], ["35 種", "單蹼"], ["釣到美人魚", "美人魚尾"]] },
+            en: { head: "Fins", cond: "species", items: [["25 species", "Long fins"], ["35 species", "Monofin"], ["Catch the mermaid", "Mermaid tail"]] } }
+  };
+  function unlockCard(head, cond, chips, note) {
+    return '<section class="ul"><h4>' + esc(head) + "<small>" + esc(cond) + '</small></h4><div class="chips">' +
+      chips.map(function (c) { return '<span class="chip">' + (c[0] ? "<b>" + esc(c[0]) + "</b>" : "") + esc(c[1]) + "</span>"; }).join("") +
+      "</div>" + (note ? '<p class="note">' + esc(note) + "</p>" : "") + "</section>";
+  }
+  function unlocks() {
+    var h = GEAR.map(function (g, i) {
+      var u = UNLOCK.unit[g.by], chips = [];
+      g[lang].forEach(function (name, j) {
+        if (g.need[j] === 0 && j === 0 && g.by !== "days" && g.by !== "best") return;   // 「沒有」「還沒有」不列
+        var at = g.need[j] === 0 ? (lang === "zh" ? "一開始" : "Start") : u[0] + g.need[j] + (u[1] ? u[1][lang] : "");
+        chips.push([at, name]);
+      });
+      return unlockCard(g.head[lang], UNLOCK.cond[lang][i], chips, UNLOCK.note[lang][i]);
+    }).join("");
+    var f = UNLOCK.fins[lang];
+    return h + unlockCard(f.head, f.cond, f.items, null);
+  }
+
   var GUIDE = {
     zh: '<h3>每天的目標</h3>' +
       '<p>錶面看三項目標：<b>步數</b>（權重 2）、<b>活動分鐘</b>（看最近 7 天的總和，權重 1）、<b>休息</b>（睡眠分數或晚上身體能量的回充，權重 1），也可以在設定加上<b>爬樓層</b>。每項最多算 100%，平均起來就是當天的分數；手錶拿不到的項目直接略過，不會吃虧。</p>' +
@@ -106,14 +134,7 @@
       '<h3>好吃的魚、海底的發現</h3>' +
       '<p>每 3 個達標日多釣一條好吃的魚（12 種）；每 7 個達標日在海底發現一樣東西（24 種，不重複，順序每個人不同）。這兩頁不算在 43 種海洋生物裡。</p>' +
       '<h3>解鎖</h3>' +
-      '<div class="wrap"><table>' +
-      '<tr><th>頭飾（等級）</th><td>Lv2 樹葉、Lv3 紅蝴蝶結、Lv5 花圈、Lv7 草帽、Lv10 水手帽、Lv12 斗笠、Lv15 漁夫帽、Lv18 雨衣帽、Lv20 沙灘帽、Lv23 毛線帽、Lv26 鴨舌帽、Lv29 頭盔、Lv32 雪帽、Lv35 貝雷帽、Lv38 生日帽、Lv41 鹿角帽、Lv44 聖誕帽、Lv47 安全帽、Lv50 廚師帽、Lv53 警察帽、Lv56 偵探帽、Lv59 飛行帽、Lv62 軍帽、Lv65 博士帽、Lv68 清朝官帽、Lv71 古代官帽、Lv74 牛仔帽、Lv77 女巫帽、Lv80 原住民帽、Lv83 酋長帽、Lv86 紳士帽、Lv89 熊皮帽、Lv92 財神帽、Lv95 高帽、Lv100 皇冠</td></tr>' +
-      '<tr><th>釣竿（總達標天數）</th><td>竹竿、7 天玻璃纖維、30 天碳纖維（重複時多抽一次）、60 天銀釣竿、100 天金釣竿（傳說保底 45 → 40）</td></tr>' +
-      '<tr><th>船（最長連續）</th><td>木筏、2 天木船、3 天 SUP、5 天橡皮艇、7 天獨木舟、14 天漁船、21 天快艇、30 天海盜船、45 天海盜大帆船、60 天潛水船、100 天郵輪</td></tr>' +
-      '<tr><th>衝浪（等級）</th><td>Lv15 衝浪場景，Lv20、30、40、60、80 各一塊新衝浪板</td></tr>' +
-      '<tr><th>潛水（圖鑑種類數）</th><td>5 種潛水場景和面鏡、10 呼吸管、15 短蛙鞋、20 防寒衣、30 氣瓶、36 潛水電腦錶、40 高氧氣瓶、42 銀氣瓶、43 金氣瓶</td></tr>' +
-      '<tr><th>蛙鞋（圖鑑種類數）</th><td>25 種長蛙鞋、35 種單蹼，再釣到美人魚就換成美人魚尾</td></tr>' +
-      '</table></div>' +
+      '<div class="unlocks"></div>' +
       '<p>設定裡可以選自動（用最新的）或指定喜歡的造型。</p>' +
       '<h3>存檔碼</h3>' +
       '<p>換手錶、重新安裝錶面之前，先抄下存檔碼。裝好之後在手機 Garmin Connect 的錶面設定「存檔碼」貼上，進度就會接回來（會取代手錶上現在的進度）。存檔碼記得等級、經驗值、連續天數、休息券、圖鑑和好吃的魚；海底的發現由達標天數算出來，也會一起回來。</p>' +
@@ -134,14 +155,7 @@
       '<h3>Tasty fish and seabed finds</h3>' +
       '<p>Every 3rd goal day brings a bonus tasty fish (12 kinds). Every 7th goal day Miji finds something on the seabed (24 finds, no repeats, in an order unique to each player). Neither counts toward the 43 sea creatures.</p>' +
       '<h3>Unlocks</h3>' +
-      '<div class="wrap"><table>' +
-      '<tr><th>Hat (level)</th><td>Lv2 leaf, Lv3 red bow, Lv5 flower crown, Lv7 straw hat, Lv10 sailor cap, Lv12 bamboo hat, Lv15 bucket hat, Lv18 rain hat, Lv20 sun hat, Lv23 beanie, Lv26 baseball cap, Lv29 bike helmet, Lv32 snow hat, Lv35 beret, Lv38 party hat, Lv41 antlers, Lv44 santa hat, Lv47 hard hat, Lv50 chef’s hat, Lv53 police cap, Lv56 detective hat, Lv59 aviator hat, Lv62 army cap, Lv65 graduation cap, Lv68 qing official hat, Lv71 official’s hat, Lv74 cowboy hat, Lv77 witch hat, Lv80 feather headband, Lv83 chief headdress, Lv86 fedora, Lv89 bearskin hat, Lv92 fortune god hat, Lv95 top hat, Lv100 crown</td></tr>' +
-      '<tr><th>Rod (goal days)</th><td>Bamboo; 7 glass; 30 carbon (an extra roll on duplicates); 60 silver; 100 gold (legend guarantee 45 → 40)</td></tr>' +
-      '<tr><th>Boat (best streak)</th><td>Raft; 2 wooden boat; 3 SUP; 5 dinghy; 7 kayak; 14 fishing boat; 21 speedboat; 30 pirate ship; 45 pirate galleon; 60 dive boat; 100 cruise ship</td></tr>' +
-      '<tr><th>Surf (level)</th><td>Lv15 surf scene, then a new board at Lv20, 30, 40, 60 and 80</td></tr>' +
-      '<tr><th>Dive (species)</th><td>5 dive scene and mask; 10 snorkel; 15 fins; 20 wetsuit; 30 scuba tank; 36 dive computer; 40 nitrox tank; 42 silver tank; 43 gold tank</td></tr>' +
-      '<tr><th>Fins (species)</th><td>25 long fins; 35 monofin; catch the mermaid for a mermaid tail</td></tr>' +
-      '</table></div>' +
+      '<div class="unlocks"></div>' +
       '<p>In the settings you can pick automatic (the newest) or any look you like.</p>' +
       '<h3>Save code</h3>' +
       '<p>Before you change watches or reinstall the face, write down your save code. Afterwards, paste it into the face\'s "Save code" setting in Garmin Connect on your phone and your progress comes back (it replaces the progress on the watch). The code keeps your level, XP, streaks, rest tickets, sea creatures and tasty fish; seabed finds follow from your goal days, so they come back too.</p>' +
@@ -234,6 +248,7 @@
     document.querySelectorAll("[data-t]").forEach(function (e) { e.textContent = t(e.getAttribute("data-t")); });
     document.querySelectorAll(".lang button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-lang") === lang); });
     $("guide").innerHTML = GUIDE[lang];
+    $("guide").querySelector(".unlocks").innerHTML = unlocks();
     $("storeLink").textContent = t("store");
     $("storeLink").href = t("storeUrl");
     $("story").innerHTML = window.STORY ? window.STORY[lang] : "";

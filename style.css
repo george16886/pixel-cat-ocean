@@ -119,6 +119,15 @@ dl.facts dd { margin: 0; }
 .guide th, .guide td { border: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: top; }
 .guide th { color: var(--accent); background: rgba(0, 10, 40, .5); }
 .guide .wrap { overflow-x: auto; }
+.unlocks { display: grid; gap: 10px; margin: 8px 0 12px; }
+.unlocks .ul { border: 1px solid var(--line); background: rgba(0, 10, 40, .45); padding: 8px 10px 10px; }
+.unlocks h4 { margin: 0 0 8px; color: var(--accent); font-size: 15px; }
+.unlocks h4 small { color: var(--dim); font-size: 13px; font-weight: normal; margin-left: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: baseline; gap: 6px; border: 1px solid var(--line); background: rgba(0, 40, 100, .45);
+  padding: 2px 9px; font-size: 14px; color: #d5e6f7; white-space: nowrap; }
+.chip b { color: #ffd166; font-size: 12px; font-weight: normal; }
+.unlocks .note { margin: 8px 0 0; font-size: 13px; color: var(--dim); }
 
 footer { text-align: center; color: var(--dim); font-size: 14px; padding: 10px 16px 30px; }
 footer a { color: var(--accent); }
