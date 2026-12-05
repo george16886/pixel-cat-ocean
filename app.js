@@ -84,7 +84,7 @@
     { by: "best", need: [0, 2, 3, 5, 7, 14, 21, 30, 45, 60, 100],
       zh: ["木筏", "木船", "SUP 立槳", "橡皮艇", "獨木舟", "漁船", "快艇", "海盜船", "海盜大帆船", "潛水船", "郵輪"],
       en: ["Raft", "Wooden boat", "SUP", "Dinghy", "Kayak", "Fishing boat", "Speedboat", "Pirate ship", "Pirate galleon", "Dive boat", "Cruise ship"], head: { zh: "船", en: "Boat" } },
-    { by: "lv", need: [0, 15, 20, 30, 40, 60, 80], zh: ["還沒有", "衝浪場景", "藍色衝浪板", "粉紅衝浪板", "白色衝浪板", "綠色衝浪板", "黃金衝浪板"],
+    { by: "tasty", need: [0, 1, 2, 4, 6, 9, 12], zh: ["還沒有", "衝浪場景", "藍色衝浪板", "粉紅衝浪板", "白色衝浪板", "綠色衝浪板", "黃金衝浪板"],
       en: ["Not yet", "Surf scene", "Blue board", "Pink board", "White board", "Green board", "Gold board"], head: { zh: "衝浪", en: "Surf" } },
     { by: "dex", need: [0, 5, 10, 15, 20, 30, 36, 40, 42, 43], zh: ["還沒有", "潛水場景＋面鏡", "呼吸管", "短蛙鞋", "防寒衣", "氣瓶", "潛水電腦錶", "高氧氣瓶", "銀氣瓶", "金氣瓶"],
       en: ["Not yet", "Dive scene + mask", "Snorkel", "Fins", "Wetsuit", "Scuba tank", "Dive computer", "Nitrox tank", "Silver tank", "Gold tank"], head: { zh: "潛水", en: "Dive" } }
@@ -92,10 +92,10 @@
 
   // 玩法說明的「解鎖」：從 GEAR 產生，一類一張卡片，每個造型一個標籤（門檻在前）
   var UNLOCK = {
-    cond: { zh: ["等級", "總達標天數", "最長連續達標", "等級", "圖鑑種類數"], en: ["level", "goal days", "best streak", "level", "species"] },
-    unit: { lv: ["Lv", ""], days: ["", { zh: " 天", en: " days" }], best: ["", { zh: " 天", en: " days" }], dex: ["", { zh: " 種", en: " species" }] },
-    note: { zh: [null, "碳纖維起，釣到重複的會多抽一次；金釣竿把傳說保底從 45 天縮短成 40 天", null, null, null],
-            en: [null, "From the carbon rod on, a duplicate gets one more roll; the gold rod cuts the legend guarantee from 45 to 40 goal days", null, null, null] },
+    cond: { zh: ["等級", "總達標天數", "最長連續達標", "吃過幾種好吃的魚", "圖鑑種類數"], en: ["level", "goal days", "best streak", "tasty fish eaten", "species"] },
+    unit: { lv: ["Lv", ""], days: ["", { zh: " 天", en: " days" }], best: ["", { zh: " 天", en: " days" }], dex: ["", { zh: " 種", en: " species" }], tasty: ["", { zh: " 種", en: " kinds" }] },
+    note: { zh: [null, "碳纖維起，釣到重複的會多抽一次；銀釣竿只換外觀；金釣竿把傳說保底從 45 天縮短成 40 天", null, null, null],
+            en: [null, "From the carbon rod on, a duplicate gets one more roll; the silver rod is just a look; the gold rod cuts the legend guarantee from 45 to 40 goal days", null, null, null] },
     fins: { zh: { head: "蛙鞋", cond: "圖鑑種類數", items: [["25 種", "長蛙鞋"], ["35 種", "單蹼"], ["釣到美人魚", "美人魚尾"]] },
             en: { head: "Fins", cond: "species", items: [["25 species", "Long fins"], ["35 species", "Monofin"], ["Catch the mermaid", "Mermaid tail"]] } }
   };
@@ -374,7 +374,7 @@
     h += '<div class="xp"><i style="width:' + Math.min(100, st.xp * 100 / need).toFixed(1) + '%"></i></div>';
     h += '<p class="note">' + esc(t("xpTo")) + " " + (need - st.xp) + t("xpUnit") + " · " +
       (findN < 24 ? esc(t("nextFind")(7 - st.days % 7)) + " · " : "") + esc(t("nextTasty")(2 - st.days % 3)) + "</p>";
-    var v = { lv: st.lv, days: st.days, best: st.best, dex: dexN };
+    var v = { lv: st.lv, days: st.days, best: st.best, dex: dexN, tasty: tastyN };
     h += '<p class="note" style="margin-top:10px">' + esc(t("gearHead")) + '</p><div class="gear">' + GEAR.map(function (g) {
       return "<span>" + esc(g.head[lang]) + " <b>" + esc(g[lang][level(g.need, v[g.by])]) + "</b></span>";
     }).join("") + (dexN >= 25 ? "<span>" + (lang === "zh" ? "蛙鞋 <b>" : "Fins <b>") + esc(st.dex[40] && dexN >= 35 ? (lang === "zh" ? "美人魚尾" : "Mermaid tail") : dexN >= 35 ? (lang === "zh" ? "單蹼" : "Monofin") : (lang === "zh" ? "長蛙鞋" : "Long fins")) + "</b></span>" : "") + "</div>";
