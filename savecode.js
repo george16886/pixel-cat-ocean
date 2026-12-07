@@ -1,4 +1,4 @@
-// 存檔碼（和手錶的 game/source/SaveCode.mc、game/savecode.py 同一個格式）和海底發現的順序（Rules.findOrder）
+// 存檔碼（和手錶的 0_develop/pixel-cat-ocean/source/SaveCode.mc、0_develop/pixel-cat-ocean/savecode.py 同一個格式）和海底發現的順序（Rules.findOrder）
 (function () {
   "use strict";
   var ALPHA = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
