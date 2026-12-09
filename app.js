@@ -261,8 +261,8 @@
     pickFilm(true);
   }
 
-  // 短片：直的螢幕（手機直拿）播 9:16，橫的播 16:9。換語言一定換；轉螢幕只在還沒開始看或看完時換，免得看到一半跳回開頭
-  var tall = window.matchMedia("(orientation: portrait)");
+  // 短片：觸控螢幕直拿（手機、平板）播 9:16，其他（含電腦視窗拉成直的）播 16:9。換語言一定換；轉螢幕只在還沒開始看或看完時換，免得看到一半跳回開頭
+  var tall = window.matchMedia("(orientation: portrait) and (pointer: coarse)");
   function pickFilm(force) {
     var film = $("film");
     var src = "miji-and-the-sea-" + lang + (tall.matches ? "-9x16" : "") + ".mp4#t=2";   // #t=2：還沒播放時顯示片名那一格
