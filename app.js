@@ -35,6 +35,7 @@
       unknown: "？？？",
       sci: "學名", where: "棲息", size: "大小", dish: "吃法", miji: "咪幾說",
       gotIt: "已收集", notYet: "還沒遇到", tapHint: "點卡片看介紹。",
+      support: "☕ 喜歡咪幾嗎？請作者喝杯咖啡",
       footer: "像素小貓咪：海洋圖鑑（Pixel Cat Ocean Collection）是 Garmin Connect IQ 錶面。介紹文字為一般科普，數字取常見的約略值。",
       guideHead: "怎麼玩",
       storyHead: "咪幾與海",
@@ -68,6 +69,7 @@
       unknown: "???",
       sci: "Scientific name", where: "Lives in", size: "Size", dish: "On the table", miji: "Miji says",
       gotIt: "Collected", notYet: "Not met yet", tapHint: "Tap a card to read about it.",
+      support: "☕ Like Miji? Buy the author a coffee",
       footer: "Pixel Cat Ocean Collection is a Garmin Connect IQ watch face. The notes are general science; numbers are typical, rounded values.",
       guideHead: "How it works",
       storyHead: "Miji and the Sea",
@@ -131,6 +133,8 @@
       '<p>每天釣到什麼，由日期和存檔裡的隨機種子決定：重開錶面或補算前幾天，結果都一樣，沒辦法靠重來重抽。</p>' +
       '<h3>衝浪日、潛水日</h3>' +
       '<p>手錶的活動紀錄裡，同一天衝浪（SUP、風浪板、風箏衝浪也算）或潛水合計 30 分鐘，那天就是衝浪日或潛水日：<b>一定算達標</b>、經驗值 ×1.5，還會<b>多釣一隻</b>（衝浪是少見、潛水是稀有）。場景設成自動時，畫面也會換成衝浪或潛水。</p>' +
+      '<p>解鎖衝浪場景之後，天氣的風速達 6 級（強風）時，自動場景也會換成衝浪，天空吹起一陣陣風。</p>' +
+      '<p><b>衝浪小知識</b>：畫面上的浪往左打，風卻往右吹，不是畫錯喔！衝浪客最喜歡的就是這種從岸上吹向海的「離岸風」：它迎著浪頂吹，把浪面撐得又高又平滑，浪頂還會被吹起一道水花。風如果跟浪同方向從海上吹過來，浪反而容易被吹亂、提早崩掉。</p>' +
       '<h3>好吃的魚、海底的發現</h3>' +
       '<p>每 3 個達標日多釣一條好吃的魚（12 種）；每 7 個達標日在海底發現一樣東西（24 種，不重複，順序每個人不同）。這兩頁不算在 43 種海洋生物裡。</p>' +
       '<h3>解鎖</h3>' +
@@ -152,6 +156,8 @@
       '<p>Each catch is decided by the date and a random seed in your save, so restarting the face or catching up on missed days never changes the result. No re-rolling!</p>' +
       '<h3>Surf and dive days</h3>' +
       '<p>If your watch logs 30 minutes of surfing (SUP, windsurfing and kitesurfing count too) or diving in one day, it\'s a surf or dive day: <b>always a goal day</b>, XP ×1.5 and <b>an extra catch</b> (Special for surfing, Rare for diving). With the scene set to automatic, the face switches to the surf or dive scene too.</p>' +
+      '<p>Once the surf scene is unlocked, a strong wind (Beaufort 6 or more) in the weather also switches the automatic scene to surfing, with gusts blowing across the sky.</p>' +
+      '<p><b>Surf tip</b>: the wave breaks to the left while the wind blows to the right. That\'s on purpose! Surfers love this "offshore" wind, blowing from the land out to sea. It pushes against the wave, holding the face up tall and smooth, and blows a plume of spray off the top. Wind blowing in from the sea, the same way as the waves, tends to chop them up and make them break early.</p>' +
       '<h3>Tasty fish and seabed finds</h3>' +
       '<p>Every 3rd goal day brings a bonus tasty fish (12 kinds). Every 7th goal day Miji finds something on the seabed (24 finds, no repeats, in an order unique to each player). Neither counts toward the 43 sea creatures.</p>' +
       '<h3>Unlocks</h3>' +

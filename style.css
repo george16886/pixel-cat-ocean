@@ -131,6 +131,7 @@ dl.facts dd { margin: 0; }
 
 footer { text-align: center; color: var(--dim); font-size: 14px; padding: 10px 16px 30px; }
 footer a { color: var(--accent); }
+footer .support { margin: 0 0 14px; }   /* 贊助連結：和商店連結同一種青色按鈕 */
 
 @media (max-width: 520px) {
   .grid { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
