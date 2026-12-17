@@ -79,9 +79,9 @@
 
   // 解鎖（和 0_develop/pixel-cat-ocean/source/Rules.mc 一樣的門檻）
   var GEAR = [
-    { by: "lv", need: [0, 2, 3, 5, 7, 10, 12, 15, 18, 20, 23, 26, 29, 32, 35, 38, 41, 44, 47, 50, 53, 56, 59, 62, 65, 68, 71, 74, 77, 80, 83, 86, 89, 92, 95, 100],
-      zh: ["沒有", "樹葉", "紅蝴蝶結", "花圈", "草帽", "水手帽", "斗笠", "漁夫帽", "雨衣帽", "沙灘帽", "毛線帽", "鴨舌帽", "頭盔", "雪帽", "貝雷帽", "生日帽", "鹿角帽", "聖誕帽", "安全帽", "廚師帽", "警察帽", "偵探帽", "飛行帽", "軍帽", "博士帽", "清朝官帽", "古代官帽", "牛仔帽", "女巫帽", "原住民帽", "酋長帽", "紳士帽", "熊皮帽", "財神帽", "高帽", "皇冠"],
-      en: ["None", "Leaf", "Red bow", "Flower crown", "Straw hat", "Sailor cap", "Bamboo hat", "Bucket hat", "Rain hat", "Sun hat", "Beanie", "Baseball cap", "Bike helmet", "Snow hat", "Beret", "Party hat", "Antlers", "Santa hat", "Hard hat", "Chef's hat", "Police cap", "Detective hat", "Aviator hat", "Army cap", "Graduation cap", "Qing official hat", "Official's hat", "Cowboy hat", "Witch hat", "Feather headband", "Chief headdress", "Fedora", "Bearskin hat", "Fortune god hat", "Top hat", "Crown"], head: { zh: "頭飾", en: "Hat" } },
+    { by: "lv", need: [0, 2, 3, 5, 7, 10, 12, 15, 18, 20, 23, 26, 29, 32, 35, 38, 41, 44, 47, 50, 53, 56, 59, 62, 65, 68, 71, 74, 77, 80, 83, 86, 89, 92, 95, 100, 0, 0],
+      zh: ["沒有", "樹葉", "紅蝴蝶結", "花圈", "草帽", "水手帽", "斗笠", "漁夫帽", "雨衣帽", "沙灘帽", "毛線帽", "鴨舌帽", "頭盔", "雪帽", "貝雷帽", "生日帽", "鹿角帽", "聖誕帽", "安全帽", "廚師帽", "警察帽", "偵探帽", "飛行帽", "軍帽", "博士帽", "清朝官帽", "古代官帽", "牛仔帽", "女巫帽", "原住民帽", "酋長帽", "紳士帽", "熊皮帽", "財神帽", "高帽", "皇冠", "耳機", "墨鏡"],
+      en: ["None", "Leaf", "Red bow", "Flower crown", "Straw hat", "Sailor cap", "Bamboo hat", "Bucket hat", "Rain hat", "Sun hat", "Beanie", "Baseball cap", "Bike helmet", "Snow hat", "Beret", "Party hat", "Antlers", "Santa hat", "Hard hat", "Chef's hat", "Police cap", "Detective hat", "Aviator hat", "Army cap", "Graduation cap", "Qing official hat", "Official's hat", "Cowboy hat", "Witch hat", "Feather headband", "Chief headdress", "Fedora", "Bearskin hat", "Fortune god hat", "Top hat", "Crown", "Headphones", "Sunglasses"], head: { zh: "頭飾", en: "Hat" } },
     { by: "days", need: [0, 7, 30, 60, 100], zh: ["竹竿", "玻璃纖維竿", "碳纖維竿", "銀釣竿", "金釣竿"], en: ["Bamboo rod", "Glass rod", "Carbon rod", "Silver rod", "Gold rod"], head: { zh: "釣竿", en: "Rod" } },
     { by: "best", need: [0, 2, 3, 5, 7, 10, 14, 18, 21, 30, 40, 45, 60, 100, 150],
       zh: ["竹筏", "木船", "SUP 立槳", "橡皮艇", "輕艇", "獨木舟", "漁船", "風帆", "快艇", "海盜船", "帆船", "海盜大帆船", "潛水船", "郵輪", "潛水艇"],
@@ -96,8 +96,8 @@
   var UNLOCK = {
     cond: { zh: ["等級", "總達標天數", "最長連續達標", "吃過幾種好吃的魚", "圖鑑種類數"], en: ["level", "goal days", "best streak", "tasty fish eaten", "species"] },
     unit: { lv: ["Lv", ""], days: ["", { zh: " 天", en: " days" }], best: ["", { zh: " 天", en: " days" }], dex: ["", { zh: " 種", en: " species" }], tasty: ["", { zh: " 種", en: " kinds" }] },
-    note: { zh: [null, "碳纖維起，釣到重複的會多抽一次；銀釣竿只換外觀；金釣竿把傳說保底從 45 天縮短成 40 天", "選潛水艇時換成海底場景：咪幾坐在潛水艇裡，照今天的進度從左上開到中間，達標時和今天的生物碰面", null, null],
-            en: [null, "From the carbon rod on, a duplicate gets one more roll; the silver rod is just a look; the gold rod cuts the legend guarantee from 45 to 40 goal days", "The submarine moves the scene underwater: Miji rides it from the top left toward the middle as the day goes on, and meets today's creature at the goal", null, null] },
+    note: { zh: ["耳機、墨鏡一開始就有，在設定裡選；自動時照等級戴帽子。達標日的白天，咪幾還會戴上墨鏡（帽子照戴），一閃一閃地戴上又拿下；設定把「貓咪動畫」關掉就不戴", "碳纖維起，釣到重複的會多抽一次；銀釣竿只換外觀；金釣竿把傳說保底從 45 天縮短成 40 天", "選潛水艇時換成海底場景：咪幾坐在潛水艇裡，照今天的進度從左上開到中間，達標時和今天的生物碰面", null, null],
+            en: ["Headphones and sunglasses are there from the start: pick them in the settings (automatic still goes by level). On goal days Miji also puts on sunglasses while the sun is up, hat and all, blinking them on and off; turn off Cat animation in the settings to skip them", "From the carbon rod on, a duplicate gets one more roll; the silver rod is just a look; the gold rod cuts the legend guarantee from 45 to 40 goal days", "The submarine moves the scene underwater: Miji rides it from the top left toward the middle as the day goes on, and meets today's creature at the goal", null, null] },
     fins: { zh: { head: "蛙鞋", cond: "圖鑑種類數", items: [["25 種", "長蛙鞋"], ["28 種", "玻纖長蛙"], ["31 種", "碳纖長蛙"], ["35 種", "單蹼"], ["釣到美人魚", "美人魚尾"]] },
             en: { head: "Fins", cond: "species", items: [["25 species", "Long fins"], ["28 species", "Fiberglass long fins"], ["31 species", "Carbon long fins"], ["35 species", "Monofin"], ["Catch the mermaid", "Mermaid tail"]] } }
   };
@@ -362,7 +362,7 @@
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
   }
 
-  function level(arr, v) { var n = 0; while (n + 1 < arr.length && v >= arr[n + 1]) n++; return n; }
+  function level(arr, v) { var n = 0; while (n + 1 < arr.length && arr[n + 1] > 0 && v >= arr[n + 1]) n++; return n; }   // 門檻 0 的（耳機、墨鏡）不看等級，自動不會選到
 
   function renderPlayer() {
     var box = $("player");
