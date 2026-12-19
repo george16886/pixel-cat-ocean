@@ -28,7 +28,7 @@
         "海底發現的另一半：遺跡、自然奇觀和說不出來歷的東西。全部 24 個要 168 個達標日。"
       ],
       lv: "等級", xpTo: "升級還要", streak: "連續達標", best: "最長連續", days: "總達標天數", tickets: "休息券",
-      dexN: "海洋生物", tastyN: "好吃的魚", findN: "海底發現", dayUnit: " 天", xpUnit: " 經驗",
+      dexN: "海洋生物", tastyN: "好吃的魚", findN: "海底發現", allN: "收集總數", dayUnit: " 天", xpUnit: " 經驗",
       nextFind: function (n) { return "再 " + n + " 個達標日有新的發現"; },
       nextTasty: function (n) { return n === 0 ? "下一個達標日會多釣一條好吃的魚" : "再 " + (n + 1) + " 個達標日多釣一條好吃的魚"; },
       gearHead: "目前的裝備",
@@ -39,7 +39,11 @@
       footer: "像素小貓咪：海洋圖鑑（Pixel Cat Ocean Collection）是 Garmin Connect IQ 錶面。介紹文字為一般科普，數字取常見的約略值。",
       guideHead: "怎麼玩",
       storyHead: "咪幾與海",
-      store: "在 Garmin Connect IQ 商店下載錶面", storeUrl: "https://apps.garmin.com/zh-TW/apps/7665a144-d006-4748-bb80-b93f9edf7bf1"
+      store: "在 Garmin Connect IQ 商店下載錶面", storeUrl: "https://apps.garmin.com/zh-TW/apps/7665a144-d006-4748-bb80-b93f9edf7bf1",
+      liteNote: "Descent Mk2 / Mk2i、fēnix 6X Pro：", lite: "海洋圖鑑 Lite",
+      liteUrl: "https://apps.garmin.com/zh-TW/apps/96dbb715-24d1-444e-b546-09a6ef3d0e50",
+      miniNote: "fēnix 5 Plus、fēnix 6、Forerunner 245 / 945、Venu Sq 等錶面記憶體較小的手錶：", mini: "海洋圖鑑 Mini（只有釣魚場景，存檔碼這裡也能讀）",
+      miniUrl: "https://apps.garmin.com/zh-TW/apps/23778149-5c02-4229-8f16-e35c070be7a6"
     },
     en: {
       title: "Pixel Cat Ocean Collection",
@@ -62,7 +66,7 @@
         "The other half of the seabed finds: ruins, natural wonders and things nobody can explain. All 24 take 168 goal days."
       ],
       lv: "Level", xpTo: "XP to next level", streak: "Streak", best: "Best streak", days: "Goal days", tickets: "Rest tickets",
-      dexN: "Sea life", tastyN: "Tasty fish", findN: "Seabed finds", dayUnit: " d", xpUnit: " XP",
+      dexN: "Sea life", tastyN: "Tasty fish", findN: "Seabed finds", allN: "Collected", dayUnit: " d", xpUnit: " XP",
       nextFind: function (n) { return "Next find in " + n + " goal day" + (n > 1 ? "s" : ""); },
       nextTasty: function (n) { return n === 0 ? "Next goal day brings a tasty fish" : "A tasty fish in " + (n + 1) + " goal days"; },
       gearHead: "Current gear",
@@ -73,7 +77,11 @@
       footer: "Pixel Cat Ocean Collection is a Garmin Connect IQ watch face. The notes are general science; numbers are typical, rounded values.",
       guideHead: "How it works",
       storyHead: "Miji and the Sea",
-      store: "Get the watch face on the Garmin Connect IQ Store", storeUrl: "https://apps.garmin.com/en-US/apps/7665a144-d006-4748-bb80-b93f9edf7bf1"
+      store: "Get the watch face on the Garmin Connect IQ Store", storeUrl: "https://apps.garmin.com/en-US/apps/7665a144-d006-4748-bb80-b93f9edf7bf1",
+      liteNote: "Descent Mk2 / Mk2i, fēnix 6X Pro:", lite: "Pixel Cat Ocean Lite",
+      liteUrl: "https://apps.garmin.com/en-US/apps/96dbb715-24d1-444e-b546-09a6ef3d0e50",
+      miniNote: "For watches with less watch face memory (fēnix 5 Plus, fēnix 6, Forerunner 245 / 945, Venu Sq and more):", mini: "Pixel Cat Ocean Mini (fishing scene only; its save code works here too)",
+      miniUrl: "https://apps.garmin.com/en-US/apps/23778149-5c02-4229-8f16-e35c070be7a6"
     }
   };
 
@@ -136,7 +144,8 @@
       '<p>解鎖衝浪場景之後，天氣的風速達 6 級（強風）時，自動場景也會換成衝浪，天空吹起一陣陣風。</p>' +
       '<p><b>衝浪小知識</b>：畫面上的浪往左打，風卻往右吹，不是畫錯喔！衝浪客最喜歡的就是這種從岸上吹向海的「離岸風」：它迎著浪頂吹，把浪面撐得又高又平滑，浪頂還會被吹起一道水花。風如果跟浪同方向從海上吹過來，浪反而容易被吹亂、提早崩掉。</p>' +
       '<h3>好吃的魚、海底的發現</h3>' +
-      '<p>每 3 個達標日多釣一條好吃的魚（12 種）；每 7 個達標日在海底發現一樣東西（24 種，不重複，順序每個人不同）。這兩頁不算在 43 種海洋生物裡。</p>' +
+      '<p>每 3 個達標日多釣一條好吃的魚（12 種）；每 7 個達標日在海底發現一樣東西（24 種，不重複，順序每個人不同）。這兩頁不算在 43 種海洋生物裡；錶面最下面的圖鑑數資料欄是三類一起算，共 79。</p>' +
+      '<p>發現日那天，釣魚場景左邊（潛水時是左下的海底）會出現今天要發現的東西，達標前是剪影加問號，達標就看得清楚；已經發現的東西，平常也會輪流出現在左邊。Mini 版的錶面不畫發現，但一樣會累積、算進圖鑑數。</p>' +
       '<h3>解鎖</h3>' +
       '<div class="unlocks"></div>' +
       '<p>設定裡可以選自動（用最新的）或指定喜歡的造型。</p>' +
@@ -159,7 +168,8 @@
       '<p>Once the surf scene is unlocked, a strong wind (Beaufort 6 or more) in the weather also switches the automatic scene to surfing, with gusts blowing across the sky.</p>' +
       '<p><b>Surf tip</b>: the wave breaks to the left while the wind blows to the right. That\'s on purpose! Surfers love this "offshore" wind, blowing from the land out to sea. It pushes against the wave, holding the face up tall and smooth, and blows a plume of spray off the top. Wind blowing in from the sea, the same way as the waves, tends to chop them up and make them break early.</p>' +
       '<h3>Tasty fish and seabed finds</h3>' +
-      '<p>Every 3rd goal day brings a bonus tasty fish (12 kinds). Every 7th goal day Miji finds something on the seabed (24 finds, no repeats, in an order unique to each player). Neither counts toward the 43 sea creatures.</p>' +
+      '<p>Every 3rd goal day brings a bonus tasty fish (12 kinds). Every 7th goal day Miji finds something on the seabed (24 finds, no repeats, in an order unique to each player). Neither counts toward the 43 sea creatures; the collection count field at the bottom of the face counts all three, out of 79.</p>' +
+      '<p>On a find day, today\'s find waits on the left of the fishing scene (on the seabed at lower left while diving): a silhouette with a question mark until you reach your goals, then in full color. Finds you\'ve already made also take turns on the left on other days. The Mini face doesn\'t draw finds, but they still count toward your collection.</p>' +
       '<h3>Unlocks</h3>' +
       '<div class="unlocks"></div>' +
       '<p>In the settings you can pick automatic (the newest) or any look you like.</p>' +
@@ -257,6 +267,10 @@
     $("guide").querySelector(".unlocks").innerHTML = unlocks();
     $("storeLink").textContent = t("store");
     $("storeLink").href = t("storeUrl");
+    $("liteLink").textContent = t("lite");
+    $("liteLink").href = t("liteUrl");
+    $("miniLink").textContent = t("mini");   // 小記憶體的錶（2026-12-19 上架）
+    $("miniLink").href = t("miniUrl");
     $("story").innerHTML = window.STORY ? window.STORY[lang] : "";
     pickFilm(true);
   }
@@ -376,7 +390,7 @@
     var stat = function (v, k) { return '<div class="stat"><b>' + v + "</b><span>" + esc(k) + "</span></div>"; };
     var h = '<div class="stats">' + stat("Lv" + st.lv, t("lv")) + stat(st.streak + t("dayUnit"), t("streak")) + stat(st.best + t("dayUnit"), t("best")) +
       stat(st.days + t("dayUnit"), t("days")) + stat(st.tickets, t("tickets")) + stat(dexN + "/43", t("dexN")) + stat(tastyN + "/12", t("tastyN")) +
-      stat(findN + "/24", t("findN")) + "</div>";
+      stat(findN + "/24", t("findN")) + stat((dexN + tastyN + findN) + "/79", t("allN")) + "</div>";   // 和錶面的圖鑑數資料欄一樣（2.0.1）
     h += '<div class="xp"><i style="width:' + Math.min(100, st.xp * 100 / need).toFixed(1) + '%"></i></div>';
     h += '<p class="note">' + esc(t("xpTo")) + " " + (need - st.xp) + t("xpUnit") + " · " +
       (findN < 24 ? esc(t("nextFind")(7 - st.days % 7)) + " · " : "") + esc(t("nextTasty")(2 - st.days % 3)) + "</p>";

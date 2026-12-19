@@ -7,6 +7,10 @@ Live: https://george16886.github.io/pixel-cat-ocean/
 
 Watch face on the Connect IQ Store: https://apps.garmin.com/en-US/apps/7665a144-d006-4748-bb80-b93f9edf7bf1
 
+Also for Descent Mk2 / Mk2i and fēnix 6X Pro: Pixel Cat Ocean Lite, https://apps.garmin.com/en-US/apps/96dbb715-24d1-444e-b546-09a6ef3d0e50
+And for watches with less watch face memory: Pixel Cat Ocean Mini, https://apps.garmin.com/en-US/apps/23778149-5c02-4229-8f16-e35c070be7a6
+All three share the same save code, so this page reads any of them.
+
 - `index.html`, `style.css`, `app.js`: the page (no build step, no external requests).
 - `savecode.js`: reads the 35-character save code. The code is decoded in the browser only; nothing is uploaded.
 - `sprites.js`: the pixel art, generated from the watch face's art files.
