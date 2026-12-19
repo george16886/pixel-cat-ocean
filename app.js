@@ -42,7 +42,7 @@
       store: "在 Garmin Connect IQ 商店下載錶面", storeUrl: "https://apps.garmin.com/zh-TW/apps/7665a144-d006-4748-bb80-b93f9edf7bf1",
       liteNote: "Descent Mk2 / Mk2i、fēnix 6X Pro：", lite: "海洋圖鑑 Lite",
       liteUrl: "https://apps.garmin.com/zh-TW/apps/96dbb715-24d1-444e-b546-09a6ef3d0e50",
-      miniNote: "fēnix 5 Plus、fēnix 6、Forerunner 245 / 945、Venu Sq 等錶面記憶體較小的手錶（只有釣魚場景，存檔碼這裡也能讀）：", mini: "海洋圖鑑 Mini",
+      miniNote: "fēnix 5 Plus、fēnix 6、Forerunner 245 / 945、Venu Sq 等錶面記憶體較小的手錶：", mini: "海洋圖鑑 Mini", miniSub: "Mini 只有釣魚場景。完整版、Lite、Mini 的存檔碼通用，換錶可以接著玩，這裡也都能讀",
       miniUrl: "https://apps.garmin.com/zh-TW/apps/23778149-5c02-4229-8f16-e35c070be7a6"
     },
     en: {
@@ -80,7 +80,7 @@
       store: "Get the watch face on the Garmin Connect IQ Store", storeUrl: "https://apps.garmin.com/en-US/apps/7665a144-d006-4748-bb80-b93f9edf7bf1",
       liteNote: "Descent Mk2 / Mk2i, fēnix 6X Pro:", lite: "Pixel Cat Ocean Lite",
       liteUrl: "https://apps.garmin.com/en-US/apps/96dbb715-24d1-444e-b546-09a6ef3d0e50",
-      miniNote: "For watches with less watch face memory (fēnix 5 Plus, fēnix 6, Forerunner 245 / 945, Venu Sq and more; fishing scene only, its save code works here too):", mini: "Pixel Cat Ocean Mini",
+      miniNote: "For watches with less watch face memory (fēnix 5 Plus, fēnix 6, Forerunner 245 / 945, Venu Sq and more):", mini: "Pixel Cat Ocean Mini", miniSub: "Mini has the fishing scene only. All three share one save code: switch watches and keep playing, and this page reads any of them",
       miniUrl: "https://apps.garmin.com/en-US/apps/23778149-5c02-4229-8f16-e35c070be7a6"
     }
   };
